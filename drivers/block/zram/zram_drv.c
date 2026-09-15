@@ -1327,7 +1327,9 @@ int zram_writeback_slots(struct zram *zram,
 	struct zram_pp_slot *pps;
 	int ret = 0, err = 0;
 	u32 index = 0;
+	struct blk_plug plug;
 
+	blk_start_plug(&plug);
 	while ((pps = select_pp_slot(ctl))) {
 		if (zram->wb_limit_enable && !zram->bd_wb_limit) {
 			ret = -EIO;
@@ -1419,6 +1421,8 @@ next:
 
 	if (blk_idx != INVALID_BDEV_BLOCK)
 		zram_release_bdev_block(zram, blk_idx);
+
+	blk_finish_plug(&plug);
 
 	while (atomic_read(&wb_ctl->num_inflight) > 0) {
 		wait_event(wb_ctl->done_wait, !list_empty(&wb_ctl->done_reqs));
