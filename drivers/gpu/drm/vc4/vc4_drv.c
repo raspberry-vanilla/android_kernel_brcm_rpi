@@ -327,8 +327,6 @@ static int vc4_drm_bind(struct device *dev)
 	bool fkms;
 	int ret = 0;
 
-	dev->coherent_dma_mask = DMA_BIT_MASK(32);
-
 	gen = (enum vc4_gen)of_device_get_match_data(dev);
 
 	if (gen > VC4_GEN_4)
@@ -336,26 +334,28 @@ static int vc4_drm_bind(struct device *dev)
 	else
 		driver = &vc4_drm_driver;
 
+	/*
+	 * Without HVS/V3D components to provide the DMA device, fkms keeps
+	 * borrowing their DT DMA configuration.
+	 */
 	fkms = firmware_kms();
-
-	if (gen >= VC4_GEN_6_C && !fkms)
-		dma_set_mask_and_coherent(dev, DMA_BIT_MASK(36));
-	else
+	if (fkms) {
 		dma_set_mask_and_coherent(dev, DMA_BIT_MASK(32));
 
-	node = of_find_matching_node_and_match(NULL, vc4_dma_range_matches,
-					       NULL);
-	if (node) {
-		/*
-		 * The firmware scans out without the BCM2712 HVS IOMMU, so
-		 * don't inherit the HVS DMA setup there.
-		 */
-		if (!(fkms && gen >= VC4_GEN_6_C))
-			ret = of_dma_configure(dev, node, true);
-		of_node_put(node);
+		node = of_find_matching_node_and_match(NULL, vc4_dma_range_matches,
+						       NULL);
+		if (node) {
+			/*
+			 * The firmware scans out without the BCM2712 HVS IOMMU, so
+			 * don't inherit the HVS DMA setup there.
+			 */
+			if (gen < VC4_GEN_6_C)
+				ret = of_dma_configure(dev, node, true);
+			of_node_put(node);
 
-		if (ret)
-			return ret;
+			if (ret)
+				return ret;
+		}
 	}
 
 	vc4 = devm_drm_dev_alloc(dev, driver, struct vc4_dev, base);
