@@ -371774,6 +371774,14 @@ function {
   parameter_id: 0x3eb9b5ea
 }
 function {
+  id: 0x9b247817
+  return_type_id: 0x6720d32f
+  parameter_id: 0x18bd6530
+  parameter_id: 0x2170d06d
+  parameter_id: 0x39182992
+  parameter_id: 0x11cfee5a
+}
+function {
   id: 0x9b247911
   return_type_id: 0x6720d32f
   parameter_id: 0x18bd6530
@@ -402648,6 +402656,15 @@ elf_symbol {
   full_name: "__traceiter_android_vh_workingset_active"
 }
 elf_symbol {
+  id: 0xa495300c
+  name: "__traceiter_android_vh_workingset_memcg_refault_skip_account"
+  is_defined: true
+  symbol_type: FUNCTION
+  crc: 0x5cdee010
+  type_id: 0x9b247817
+  full_name: "__traceiter_android_vh_workingset_memcg_refault_skip_account"
+}
+elf_symbol {
   id: 0x20e7f214
   name: "__traceiter_android_vh_wp_page_reuse"
   is_defined: true
@@ -410962,6 +410979,15 @@ elf_symbol {
   crc: 0x57962c48
   type_id: 0x18ccbd2c
   full_name: "__tracepoint_android_vh_workingset_active"
+}
+elf_symbol {
+  id: 0x6a96fb06
+  name: "__tracepoint_android_vh_workingset_memcg_refault_skip_account"
+  is_defined: true
+  symbol_type: OBJECT
+  crc: 0x57962c48
+  type_id: 0x18ccbd2c
+  full_name: "__tracepoint_android_vh_workingset_memcg_refault_skip_account"
 }
 elf_symbol {
   id: 0xf1bbc512
@@ -482802,6 +482828,7 @@ interface {
   symbol_id: 0xddd7a281
   symbol_id: 0xe511424a
   symbol_id: 0x49fda23e
+  symbol_id: 0xa495300c
   symbol_id: 0x20e7f214
   symbol_id: 0xae5e5469
   symbol_id: 0x3a6c45d6
@@ -483726,6 +483753,7 @@ interface {
   symbol_id: 0xd0ae5943
   symbol_id: 0x3228746c
   symbol_id: 0x7a5785dc
+  symbol_id: 0x6a96fb06
   symbol_id: 0xf1bbc512
   symbol_id: 0xa13f65ff
   symbol_id: 0x6cb1a35c
