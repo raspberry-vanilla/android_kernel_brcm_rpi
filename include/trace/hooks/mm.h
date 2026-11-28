@@ -470,6 +470,9 @@ DECLARE_HOOK(android_vh_spec_promote_folio,
 DECLARE_HOOK(android_vh_workingset_active,
 	TP_PROTO(struct folio *folio),
 	TP_ARGS(folio));
+DECLARE_HOOK(android_vh_workingset_memcg_refault_skip_account,
+	TP_PROTO(struct folio *folio, struct lruvec *lruvec, bool *skip),
+	TP_ARGS(folio, lruvec, skip));
 DECLARE_HOOK(android_vh_filemap_fault_start,
 	TP_PROTO(struct file *file, pgoff_t pgoff),
 	TP_ARGS(file, pgoff));

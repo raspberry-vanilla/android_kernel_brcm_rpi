@@ -789,6 +789,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_wb_dirty_limits);
 EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_wbt_track);
 EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_wbt_wait);
 EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_workingset_active);
+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_workingset_memcg_refault_skip_account);
 EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_wp_page_reuse);
 EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_wq_lockup_pool);
 EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_xhci_resume);

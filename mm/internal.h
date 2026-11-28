@@ -1675,4 +1675,15 @@ static inline bool reclaim_pt_is_enabled(unsigned long start, unsigned long end,
 void dup_mm_exe_file(struct mm_struct *mm, struct mm_struct *oldmm);
 int dup_mmap(struct mm_struct *mm, struct mm_struct *oldmm);
 
+/* memcontrol.c */
+#ifdef CONFIG_MEMCG
+void mod_lruvec_state_memcg_only(struct lruvec *lruvec,
+				 enum node_stat_item idx, int val);
+#else
+static inline void mod_lruvec_state_memcg_only(struct lruvec *lruvec,
+					       enum node_stat_item idx, int val)
+{
+}
+#endif /* CONFIG_MEMCG */
+
 #endif	/* __MM_INTERNAL_H */
