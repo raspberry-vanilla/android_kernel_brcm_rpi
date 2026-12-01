@@ -2208,6 +2208,7 @@
   snd_soc_of_parse_aux_devs
   snd_soc_of_parse_card_name
   snd_soc_of_parse_pin_switches
+  snd_soc_of_parse_tdm_slot
 
 # required by snd-soc-rt5663.ko
   regcache_cache_bypass
