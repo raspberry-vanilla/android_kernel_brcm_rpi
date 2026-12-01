@@ -580,7 +580,7 @@ static void request_wait_answer(struct fuse_req *req)
 
 	if (!fc->no_interrupt) {
 		/* Any signal may interrupt this */
-		err = wait_event_interruptible(req->waitq,
+		err = wait_event_freezable(req->waitq,
 					test_bit(FR_FINISHED, &req->flags));
 		if (!err)
 			return;
@@ -596,8 +596,9 @@ static void request_wait_answer(struct fuse_req *req)
 		bool removed;
 
 		/* Only fatal signals may interrupt this */
-		err = wait_event_killable(req->waitq,
-					test_bit(FR_FINISHED, &req->flags));
+		err = wait_event_state(req->waitq,
+					test_bit(FR_FINISHED, &req->flags),
+					(TASK_KILLABLE | TASK_FREEZABLE));
 		if (!err)
 			return;
 
@@ -617,9 +618,13 @@ static void request_wait_answer(struct fuse_req *req)
 wait_for_finish:
 	/*
 	 * Either request is already in userspace, or it was forced.
-	 * Wait it out.
+	 * Wait it out using an uninterruptible freezable sleep so system
+	 * suspend does not deadlock if FuseDaemon is already frozen, while
+	 * ignoring non-fatal signals.
 	 */
-	wait_event(req->waitq, test_bit(FR_FINISHED, &req->flags));
+	wait_event_state(req->waitq,
+			 test_bit(FR_FINISHED, &req->flags),
+			 (TASK_UNINTERRUPTIBLE | TASK_FREEZABLE));
 }
 
 static void __fuse_request_send(struct fuse_req *req)
@@ -2326,7 +2331,7 @@ static ssize_t fuse_dev_do_write(struct fuse_dev *fud,
 		}
 	}
 
-	if (!err && (req->in.h.opcode == FUSE_LOOKUP ||
+	if (!err && !oh.error && (req->in.h.opcode == FUSE_LOOKUP ||
 		     req->in.h.opcode == (FUSE_LOOKUP | FUSE_POSTFILTER)) &&
 		req->args->out_args[1].size == sizeof(struct fuse_entry_bpf_out)) {
 		struct fuse_entry_bpf_out *febo = (struct fuse_entry_bpf_out *)

@@ -1542,6 +1542,9 @@
   xa_find
   xa_find_after
 
+# required by zram.ko
+  LZ4_decompress_safe_usingDict
+
 # preserved by --additions-only
   __drm_debug_trace
   __drm_printfn_trace
