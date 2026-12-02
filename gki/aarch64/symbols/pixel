@@ -1602,6 +1602,7 @@
   LZ4_compress_HC_continue
   LZ4_decompress_safe
   LZ4_decompress_safe_continue
+  LZ4_decompress_safe_usingDict
   LZ4_loadDict
   LZ4_loadDictHC
   LZ4_resetStreamHC
@@ -2780,6 +2781,7 @@
   __traceiter_android_vh_ufs_update_sysfs
   __traceiter_android_vh_update_thermal_trip_flag
   __traceiter_android_vh_vmscan_kswapd_done
+  __traceiter_android_vh_workingset_memcg_refault_skip_account
   __traceiter_cma_alloc_finish
   __traceiter_cma_alloc_start
   __traceiter_cpu_idle
@@ -2945,6 +2947,7 @@
   __tracepoint_android_vh_ufs_update_sysfs
   __tracepoint_android_vh_update_thermal_trip_flag
   __tracepoint_android_vh_vmscan_kswapd_done
+  __tracepoint_android_vh_workingset_memcg_refault_skip_account
   __tracepoint_cma_alloc_finish
   __tracepoint_cma_alloc_start
   __tracepoint_cpu_idle
